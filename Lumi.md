@@ -2,7 +2,7 @@ The modules necessary to compile and run HORSES3D are:
 ```bash
 module load PrgEnv-gnu swap gcc gcc/11.2.0 load LUMI/22.12 load ParMETIS/4.0.3-cpeGNU-22.12 load gnuplot/5.4.6-cpeGNU-22.12
 export METIS_HOME=$EBROOTPARMETIS
-git apply mpi.patch
+git apply mpi.patch 
 ```
 Then, to compile:
 ```bash
