@@ -1,3 +1,3 @@
 **Deploying on:**
 
-* [Flexo](https://github.com/loganoz/horses3d/wiki/Flexo)
+* [Flexo MPI](https://github.com/loganoz/horses3d/wiki/Flexo)
