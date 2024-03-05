@@ -37,5 +37,5 @@ echo "##########################################################################
  
 EXEC=../../../bin/horses3d.ns
  
-mpiexec $EXEC IA_KG_wr_iles_v15_CFL10.control
+srun $EXEC IA_KG_wr_iles_v15_CFL10.control
 ```
