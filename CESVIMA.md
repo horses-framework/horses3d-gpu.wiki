@@ -5,6 +5,11 @@ export HDF5_ROOT=$HDF5_DIR
 export METIS_HOME=/sw/software/METIS/5.1.0-foss-2018b
 ```
 
+Then, to compile:
+```bash
+make ns COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+```
+
 An example slurm script is included below:
 ```bash 
 #!/bin/bash
