@@ -4,6 +4,10 @@ module load intel/2017.4 load impi/2017.4 load mkl/2017.4 load metis/5.1.0 load 
 export METIS_HOME=$METISROOT
 export HDF5_ROOT=$HDF5_DIR
 ```
+Then, to compile:
+```bash
+make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+```
 
 An example slurm script is included below:
 ```bash 
