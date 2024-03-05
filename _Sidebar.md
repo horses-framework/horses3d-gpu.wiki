@@ -1,3 +1,7 @@
 **Deploying on:**
 
-* [Flexo MPI](https://github.com/loganoz/horses3d/wiki/Flexo-%E2%80%90-only-MPI)
+* [Flexo MPI](https://github.com/loganoz/horses3d/wiki/FlexoMPI)
+* [Flexo Hybrid PETSC](https://github.com/loganoz/horses3d/wiki/FlexoHybridPETSC)
+* [Magerit](https://github.com/loganoz/horses3d/wiki/Magerit)
+* [Marenostrum](https://github.com/loganoz/horses3d/wiki/Marenostrum)
+* [Lumi](https://github.com/loganoz/horses3d/wiki/Lumi)
