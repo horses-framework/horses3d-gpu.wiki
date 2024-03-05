@@ -3,6 +3,11 @@ The modules necessary to compile and run HORSES3D are:
 module load gcc/11.2.0 hdf5/gcc11.2/1.14.2 openmpi/gcc11.2/4.1.6 metis/gcc11.2/5.1.0 PETSc/3.17.0/real_64_NO_batch
 ```
 
+Then, to compile:
+```bash
+make COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES WITH_PETSC=YES
+```
+
 An example slurm script is included below:
 ```bash 
 #!/bin/bash
