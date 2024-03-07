@@ -29,6 +29,7 @@ module load HDF5/1.10.7-iimpi-2021a
 module load METIS/5.1.0-foss-2018b
 export HDF5_ROOT=$HDF5_DIR
 export METIS_HOME=/sw/software/METIS/5.1.0-foss-2018b
+export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi2.so
  
 echo "##########################################################################"
 echo "#"
