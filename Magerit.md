@@ -1,6 +1,6 @@
 The modules necessary to compile and run HORSES3D are:
 ```bash
-module load intel/2017.4 load impi/2017.4 load mkl/2017.4 load metis/5.1.0 load hdf5/1.10.5
+module load intel/2021a load load metis/5.1.0-foss-2018b load hdf5/1.10.7-iimpi-2021a
 export HDF5_ROOT=$HDF5_DIR
 export METIS_HOME=/sw/software/METIS/5.1.0-foss-2018b
 ```
