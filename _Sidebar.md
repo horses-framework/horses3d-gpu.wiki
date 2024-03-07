@@ -5,3 +5,4 @@
 * [Magerit](https://github.com/loganoz/horses3d/wiki/Magerit)
 * [Marenostrum](https://github.com/loganoz/horses3d/wiki/Marenostrum)
 * [Lumi](https://github.com/loganoz/horses3d/wiki/Lumi)
+* [Vega](https://github.com/loganoz/horses3d/wiki/Vega)
