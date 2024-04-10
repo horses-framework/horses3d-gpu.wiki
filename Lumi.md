@@ -6,7 +6,7 @@ git apply mpi.patch
 ```
 Then, to compile:
 ```bash
-make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC
 ```
 Special flags:
 ```bash
