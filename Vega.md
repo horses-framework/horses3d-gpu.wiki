@@ -1,7 +1,7 @@
 The modules necessary to compile and run HORSES3D are:
 ```bash
 module load HDF5/1.13.1-gompi-2022a METIS/5.1.0-GCCcore-11.3.0
-export export METIS_HOME='/cvmfs/sling.si/modules/el7/software/METIS/5.1.0-GCCcore-11.3.0'
+export METIS_HOME='/cvmfs/sling.si/modules/el7/software/METIS/5.1.0-GCCcore-11.3.0'
 export HDF5_ROOT=$HDF5_DIR
 ```
 Then, to compile:
