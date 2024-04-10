@@ -6,7 +6,7 @@ export HDF5_ROOT=$HDF5_DIR
 ```
 Then, to compile:
 ```bash
-make COMM=PARALLEL WITH_HDF5=YES WITH_METIS=YES
+make COMM=PARALLEL WITH_HDF5=YES WITH_METIS=YES MODE=HPC
 ```
 
 An example slurm script is included below:
