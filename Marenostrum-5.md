@@ -1,8 +1,7 @@
 The modules necessary to compile and run HORSES3D are:
 ```bash
-module load intel/2017.4 load impi/2017.4 load mkl/2017.4 load metis/5.1.0 load hdf5/1.10.5
-export METIS_HOME=$METISROOT
-export HDF5_ROOT=$HDF5_DIR
+module load intel/2023.2.0 load impi/2021.10.0 load mkl/2023.2.0 load metis/5.1.0 load hdf5/1.10.11
+export METIS_DIR=$METIS_ROOT
 ```
 Then, to compile:
 ```bash
@@ -28,13 +27,12 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK}
  
 module purge
-module load intel/2017.4
-module load impi/2017.4
-module load mkl/2017.4
+module load intel/2023.2.0
+module load impi/2021.10.0
+module load mkl/2023.2.0
 module load metis/5.1.0
-module load hdf5/1.10.5
-export METIS_HOME=$METISROOT
-export HDF5_ROOT=$HDF5_DIR
+module load hdf5/1.10.11
+export METIS_DIR=$METIS_ROOT
  
 echo "##########################################################################"
 echo "#"
