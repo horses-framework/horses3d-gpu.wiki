@@ -5,7 +5,7 @@ export METIS_DIR=$METIS_ROOT
 ```
 Then, to compile:
 ```bash
-make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC
 ```
 
 An example slurm script is included below:
