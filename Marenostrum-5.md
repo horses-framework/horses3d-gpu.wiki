@@ -3,6 +3,10 @@ The modules necessary to compile and run HORSES3D are:
 module load intel/2023.2.0 load impi/2021.10.0 load mkl/2023.2.0 load metis/5.1.0 load hdf5/1.10.11
 export METIS_DIR=$METIS_ROOT
 ```
+The Makefile should change line 48 to:
+```make
+INTEL_HPC_FLAGS= -cpp -Ofast -msse4.2 -axAVX,CORE-AVX2 -assume bscc -D_has_Quad  -fp-model=fast=2 -ipo-separate
+```
 Then, to compile:
 ```bash
 make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC
