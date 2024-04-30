@@ -5,7 +5,7 @@ export METIS_DIR=$METIS_ROOT
 ```
 The Makefile should change line 48 to:
 ```make
-INTEL_HPC_FLAGS= -cpp -Ofast -msse4.2 -axAVX,CORE-AVX2 -assume bscc -D_has_Quad -fp-model=fast=2 -ipo-separate
+INTEL_HPC_FLAGS= -cpp -Ofast -msse4.2 -axAVX,CORE-AVX2 -assume bscc -D_has_Quad -fp-model=fast=2 -no-ipo
 ```
 Then, to compile:
 ```bash
