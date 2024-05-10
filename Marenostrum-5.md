@@ -1,7 +1,6 @@
 The modules necessary to compile and run HORSES3D are:
 ```bash
-module load intel/2023.2.0 load impi/2021.10.0 load mkl/2023.2.0 load metis/5.1.0 load hdf5/1.10.11
-export METIS_DIR=$METIS_ROOT
+module load intel/2023.2.0 load impi/2021.10.0 load mkl/2023.2.0 load metis/5.1.0 load hdf5/1.14.1-2 export METIS_DIR=$METIS_ROOT
 ```
 The Makefile should change line 48 to:
 ```make
