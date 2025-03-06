@@ -5,6 +5,7 @@ List of modules needed to compile and run:
 ```bash
 module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/5.0.5-gcc metis/5.1.0-gcc
 export METIS_DIR=$METIS_ROOT
+```
 
 The Makefile should change line 42 to:
 ```make
