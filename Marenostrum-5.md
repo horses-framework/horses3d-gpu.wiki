@@ -1,6 +1,7 @@
 # Compiler:
 ## **GNU/GCC ** (last checked:06/03/2025)
-Recommended (less memory req. and faster than ifort)
+Recommended (less memory requirement and faster than ifort) 
+
 List of modules needed to compile and run:
 ```bash
 module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/5.0.5-gcc metis/5.1.0-gcc
