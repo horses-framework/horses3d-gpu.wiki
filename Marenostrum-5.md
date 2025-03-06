@@ -1,4 +1,23 @@
-The modules necessary to compile and run HORSES3D are:
+# Compiler:
+## **GNU/GCC ** (last checked:06/03/2025)
+Recommended (less memory req. and faster than ifort)
+List of modules needed to compile and run:
+```bash
+module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/5.0.5-gcc metis/5.1.0-gcc
+export METIS_DIR=$METIS_ROOT
+
+The Makefile should change line 42 to:
+```make
+GNU_RELEASE_FLAGS= -cpp -DNOACC -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vectorizer-verbose=0 \
+		   -fbackslash -D_has_Quad -fallow-argument-mismatch -march=sapphirerapids  -ffast-math
+```
+Then, to compile:
+```bash
+make COMM=PARALLEL WITH_METIS=YES 
+```
+
+## **INTEL/IFORT **
+List of modules needed to compile and run:
 ```bash
 module load intel/2023.2.0 load impi/2021.10.0 load mkl/2023.2.0 load metis/5.1.0 load hdf5/1.14.1-2 load ucx
  export METIS_DIR=$METIS_ROOT
@@ -12,7 +31,9 @@ Then, to compile:
 make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC
 ```
 
-An example slurm script is included below:
+# Slurm script
+
+An example slurm script is included below (load module accordingly, GCC or Intel ifort):
 ```bash 
 #!/bin/bash
 #SBATCH --job-name=jp2
