@@ -10,8 +10,8 @@ export METIS_DIR=$METIS_ROOT
 
 The Makefile should change line 42 to:
 ```make
-GNU_RELEASE_FLAGS= -cpp -DNOACC -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vectorizer-verbose=0 \
-		   -fbackslash -D_has_Quad -fallow-argument-mismatch -march=sapphirerapids  -ffast-math
+GNU_RELEASE_FLAGS= -cpp -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vectorizer-verbose=0 \
+		   -fbackslash -D_has_Quad -fallow-argument-mismatch
 ```
 Then, to compile:
 ```bash
