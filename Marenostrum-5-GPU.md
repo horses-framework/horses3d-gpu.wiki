@@ -1,6 +1,7 @@
 # Compiler:
 ## **NVFORTRAN ** (last checked:01/06/2025)
-Recommended (less memory requirement and faster than ifort) 
+
+We need the nvidia SDK and compiler to generate code for the FORTRAN/OpenACC implementation in Horses3D.
 
 List of modules needed to compile and run:
 ```bash
@@ -15,9 +16,10 @@ or to compile the MU (multiphase) solver:
 make mu COMPILER=nvfortran COMM=PARALLEL
 ```
 
-# Slurm script
+# Slurm scripts
 
-An example slurm script is included below (load module accordingly, GCC or Intel ifort):
+An example slurm script is included below. Two scripts are necessary to use MN5 properly. The first one is to setup the job and the second one is to set the affinity of the GPUs in the node. The queue and account details should be specified in the slurm script for proper submission to MN5:
+
 ```bash 
 #!/bin/bash
 
@@ -55,7 +57,43 @@ mpirun -np 16 --map-by ppr:4:node:PE=20 --report-bindings ./mn5_bind.sh $EXEC CA
 #srun --unbuffered $EXEC CASE_FILE.control
 ```
 
-To send the jod indicate the account, i.e.:
+The mn5_bind.sh script should be defined as follows and controls the affinity of the GPUs:
+
+```bash
+#!/bin/bash
+
+case ${OMPI_COMM_WORLD_LOCAL_RANK} in
+0)
+export CUDA_VISIBLE_DEVICES=0
+export OMPI_MCA_btl_openib_if_include=mlx5_0:1
+export UCX_NET_DEVICES=mlx5_0:1
+numactl --membind=0 "$@"
+  ;;
+1)
+export CUDA_VISIBLE_DEVICES=1
+export UCX_NET_DEVICES=mlx5_1:1
+export OMPI_MCA_btl_openib_if_include=mlx5_1:1
+numactl --membind=1 "$@"
+  ;;
+2)
+export CUDA_VISIBLE_DEVICES=2
+export UCX_NET_DEVICES=mlx5_4:1
+export OMPI_MCA_btl_openib_if_include=mlx5_4:1
+numactl --membind=2 "$@"
+  ;;
+3)
+export CUDA_VISIBLE_DEVICES=3
+export UCX_NET_DEVICES=mlx5_5:1
+export OMPI_MCA_btl_openib_if_include=mlx5_5:1
+numactl --membind=3 "$@"
+  ;;
+esac
+
+# Found in: https://gitlab.com/bsc_sod2d/sod2d_gitlab/-/wikis/Documentation/Running/mn5-run
+
+```
+
+To send the job, i.e.:
 ```bash
 sbatch run.sh
 ```
