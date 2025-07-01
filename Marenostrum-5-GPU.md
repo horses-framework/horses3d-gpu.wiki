@@ -50,6 +50,7 @@ An example slurm script is included below. Two scripts are necessary to use MN5 
 ### MN% modules
 module purge
 module load nvidia-hpc-sdk/24.11
+module load metis/5.1.0-gcc
 
 EXEC= PATH_T0_HORSES_EXECUTABLE 
 
