@@ -5,16 +5,19 @@ We need the nvidia SDK and compiler to generate code for the FORTRAN/OpenACC imp
 
 List of modules needed to compile and run:
 ```bash
+module purge
 module load nvidia-hpc-sdk/24.11
+module load metis/5.1.0-gcc
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make ns COMPILER=nvfortran COMM=PARALLEL
+make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES
 ```
 or to compile the MU (multiphase) solver:
 ```bash
-make mu COMPILER=nvfortran COMM=PARALLEL
+make mu COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES
 ```
+If a signle GPU run is to be used then the last two options can be ommited.
 
 # Slurm scripts
 
