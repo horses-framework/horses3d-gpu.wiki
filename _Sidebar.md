@@ -1,6 +1,10 @@
 **Deploying on:**
 
-* [Flexo MPI - to be checked](https://github.com/loganoz/horses3d/wiki/FlexoMPI)
-* [Magerit - to be checked](https://github.com/loganoz/horses3d/wiki/Magerit)
-* [Marenostrum 5 - to be checked](https://github.com/loganoz/horses3d/wiki/Marenostrum-5)
+* [Flexo MPI](https://github.com/loganoz/horses3d/wiki/FlexoMPI)
+* [Flexo Hybrid PETSC](https://github.com/loganoz/horses3d/wiki/FlexoHybridPETSC)
+* [Magerit](https://github.com/loganoz/horses3d/wiki/Magerit)
+* [Marenostrum 4](https://github.com/loganoz/horses3d/wiki/Marenostrum-4)
+* [Marenostrum 5](https://github.com/loganoz/horses3d/wiki/Marenostrum-5)
 * [Marenostrum 5-GPU](https://github.com/loganoz/horses3d/wiki/Marenostrum-5-GPU)
+* [Lumi](https://github.com/loganoz/horses3d/wiki/Lumi)
+* [Vega](https://github.com/loganoz/horses3d/wiki/Vega)
