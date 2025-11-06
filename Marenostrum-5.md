@@ -13,10 +13,13 @@ The Makefile should change line 42 to:
 GNU_RELEASE_FLAGS= -cpp -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vectorizer-verbose=0 \
 		   -fbackslash -D_has_Quad -fallow-argument-mismatch
 ```
-Then, to compile:
+Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make COMM=PARALLEL WITH_METIS=YES 
+make ns COMM=PARALLEL WITH_METIS=YES ENABLE_THREADS=NO
 ```
+or to compile the MU (multiphase) solver:
+```bash
+make mu COMM=PARALLEL WITH_METIS=YES ENABLE_THREADS=NO
 
 ## **INTEL/IFORT **
 List of modules needed to compile and run:
@@ -28,10 +31,13 @@ The Makefile should change line 48 to:
 ```make
 INTEL_HPC_FLAGS= -cpp -Ofast -msse4.2 -axAVX,CORE-AVX2 -assume bscc -D_has_Quad -fp-model=fast=2 -no-ipo
 ```
-Then, to compile:
+Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC
+make ns COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC ENABLE_THREADS=NO
 ```
+or to compile the MU (multiphase) solver:
+```bash
+make mu COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC ENABLE_THREADS=NO
 
 # Slurm script
 
@@ -49,6 +55,10 @@ An example slurm script is included below (load module accordingly, GCC or Intel
 #SBATCH -e RESULTS/err-naca%j.log
 #SBATCH -o RESULTS/out-naca%j.log
  
+### Queue and account (might change)
+#SBATCH --qos=acc_resa
+#SBATCH --account=upm106
+
 export OMP_SCHEDULE="guided"
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK}
@@ -73,7 +83,7 @@ EXEC=../../../bin/horses3d.ns
  
 srun $EXEC IA_KG_wr_iles_v15_CFL10.control
 ```
-To send the jod indicate the account, i.e.:
+To send the jod, i.e.:
 ```bash
-sbatch -A upm97 -q gp_resa run.sh
+sbatch run.sh
 ```
