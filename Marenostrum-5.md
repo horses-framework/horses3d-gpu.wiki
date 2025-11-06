@@ -20,6 +20,7 @@ make ns COMM=PARALLEL WITH_METIS=YES ENABLE_THREADS=NO
 or to compile the MU (multiphase) solver:
 ```bash
 make mu COMM=PARALLEL WITH_METIS=YES ENABLE_THREADS=NO
+```
 
 ## **INTEL/IFORT **
 List of modules needed to compile and run:
@@ -38,6 +39,7 @@ make ns COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC ENABL
 or to compile the MU (multiphase) solver:
 ```bash
 make mu COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES MODE=HPC ENABLE_THREADS=NO
+```
 
 # Slurm script
 
