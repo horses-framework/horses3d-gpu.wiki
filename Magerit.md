@@ -7,9 +7,13 @@ export HDF5_ROOT=$HDF5_DIR
 export METIS_HOME=/sw/software/METIS/5.1.0-foss-2018b
 ```
 
-Then, to compile:
+Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+make ns COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES ENABLE_THREADS=NO
+```
+or to compile the MU (multiphase) solver:
+```bash
+make mu COMPILER=ifort COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES ENABLE_THREADS=NO
 ```
 
 An example slurm script is included below:
