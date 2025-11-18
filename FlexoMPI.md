@@ -5,7 +5,7 @@ module load gcc/11.2.0 hdf5/gcc11.2/1.14.2 openmpi/gcc11.2/4.1.6 metis/gcc11.2/5
 
 Then, to compile:
 ```bash
-make COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+make ns COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES ENABLE_THREADS=NO
 ```
 
 An example slurm script is included below:
@@ -17,10 +17,7 @@ An example slurm script is included below:
 #SBATCH --time=24:00:00
 #SBATCH -e RESULTS/err%j.log
 #SBATCH -o RESULTS/out%j.log
- 
-export OMP_SCHEDULE="guided"
-export OMP_NUM_THREADS=1
- 
+  
 module purge
 module load gcc/11.2.0
 module load hdf5/gcc11.2/1.14.2
