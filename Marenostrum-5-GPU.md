@@ -8,10 +8,11 @@ List of modules needed to compile and run:
 module purge
 module load nvidia-hpc-sdk/24.11
 module load metis/5.1.0-gcc
+module load hdf5/1.14.1-2-nvidia-nvhpcx
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES
+make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES WIT_HDF5=YES
 ```
 or to compile the MU (multiphase) solver:
 ```bash
