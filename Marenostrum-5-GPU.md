@@ -1,5 +1,5 @@
 # Compiler:
-## **NVFORTRAN ** (last checked:01/06/2025)
+## **NVFORTRAN ** (last checked:27/01/2026)
 
 We need the nvidia SDK and compiler to generate code for the FORTRAN/OpenACC implementation in Horses3D.
 
