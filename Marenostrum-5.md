@@ -1,10 +1,10 @@
 # Compiler:
-## **GNU/GCC ** (last checked:06/03/2025)
+## **GNU/GCC ** (last checked:05/02/2026)
 Recommended (less memory requirement and faster than ifort) 
 
 List of modules needed to compile and run:
 ```bash
-module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/5.0.5-gcc metis/5.1.0-gcc
+module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/4.1.5-gcc metis/5.1.0-gcc hdf5/1.14.1-2-gcc-openmpi
 export METIS_DIR=$METIS_ROOT
 ```
 
@@ -15,7 +15,7 @@ GNU_RELEASE_FLAGS= -cpp -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vector
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make ns COMM=PARALLEL WITH_METIS=YES ENABLE_THREADS=NO
+make ns COMPILER=gfortran COMM=PARALLEL ENABLE_THREADS=NO WITH_METIS=YES WITH_MKL=NO WITH_HDF5=YES
 ```
 or to compile the MU (multiphase) solver:
 ```bash
