@@ -6,9 +6,7 @@ We need the nvidia SDK and compiler to generate code for the FORTRAN/OpenACC imp
 List of modules needed to compile and run:
 ```bash
 module purge
-module load nvidia-hpc-sdk/24.11
-module load metis/5.1.0-gcc
-module load hdf5/1.14.1-2-nvidia-nvhpcx
+module load nvidia-hpc-sdk/24.11 metis/5.1.0-gcc hdf5/1.14.1-2-nvidia-nvhpcx
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
