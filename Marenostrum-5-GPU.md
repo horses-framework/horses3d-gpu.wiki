@@ -16,7 +16,7 @@ or to compile the MU (multiphase) solver:
 ```bash
 make mu COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES
 ```
-If a signle GPU run is to be used then the last two options can be ommited.
+If a single GPU run is to be used then the last two options can be ommited.
 
 # Slurm scripts
 
