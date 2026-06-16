@@ -19,10 +19,7 @@ An example slurm script is included below:
 #SBATCH -o RESULTS/out%j.log
   
 module purge
-module load gcc/11.2.0
-module load hdf5/gcc11.2/1.14.2
-module load openmpi/gcc11.2/4.1.6
-module load metis/gcc11.2/5.1.0
+module load gcc/11.2.0 hdf5/parallel/gcc11.2_ompi4.1.6 openmpi/gcc11.2/4.1.6 metis/gcc11.2/5.1.0
  
 echo "##########################################################################"
 echo "#"
