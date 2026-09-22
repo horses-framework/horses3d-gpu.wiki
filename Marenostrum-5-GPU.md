@@ -8,6 +8,12 @@ List of modules needed to compile and run:
 module purge
 module load nvidia-hpc-sdk/24.11 metis/5.1.0-gcc hdf5/1.14.1-2-nvidia-nvhpcx
 ```
+Then, move to the `Solver` folder and run:
+```
+cd Solver
+sed -i 's/-gpu=cc70,cc75,cc80,cc89,cc90,gvmode/-gpu=cc70,cc75,cc80,cc89,cc90,cuda11.8,gvmode/g' 
+./configure
+```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
 make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
