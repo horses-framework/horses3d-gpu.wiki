@@ -1,12 +1,12 @@
 # Compiler:
-## **NVFORTRAN ** (last checked:27/01/2026)
+## **NVFORTRAN ** (last checked:22/09/2026)
 
 We need the nvidia SDK and compiler to generate code for the FORTRAN/OpenACC implementation in Horses3D.
 
 List of modules needed to compile and run:
 ```bash
 module purge
-module load nvidia-hpc-sdk/24.11 metis/5.1.0-gcc hdf5/1.14.1-2-nvidia-nvhpcx
+module load nvidia-hpc-sdk/24.11 hdf5/1.14.1-2-nvidia-nvhpcx
 ```
 Then, move to the `Solver` folder and run:
 ```
@@ -16,11 +16,11 @@ sed -i 's/-gpu=cc70,cc75,cc80,cc89,cc90,gvmode/-gpu=cc70,cc75,cc80,cc89,cc90,cud
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
 ```bash
-make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES WITH_HDF5=YES
+make ns COMPILER=nvfortran COMM=PARALLEL WITH_METIS=NO WITH_HDF5=YES
 ```
 or to compile the MU (multiphase) solver:
 ```bash
-make mu COMPILER=nvfortran COMM=PARALLEL WITH_METIS=YES
+make mu COMPILER=nvfortran COMM=PARALLEL WITH_METIS=NO
 ```
 If a single GPU run is to be used then the last two options can be ommited.
 
@@ -55,7 +55,7 @@ An example slurm script is included below. Two scripts are necessary to use MN5 
 ### MN% modules
 module purge
 module load nvidia-hpc-sdk/24.11
-module load metis/5.1.0-gcc
+# module load metis/5.1.0-gcc
 module load hdf5/1.14.1-2-nvidia-nvhpcx
 
 EXEC= PATH_T0_HORSES_EXECUTABLE 
