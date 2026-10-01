@@ -11,7 +11,7 @@ module load nvidia-hpc-sdk/24.11 hdf5/1.14.1-2-nvidia-nvhpcx
 Then, move to the `Solver` folder and run:
 ```
 cd Solver
-sed -i 's/-gpu=cc70,cc75,cc80,cc89,cc90,gvmode/-gpu=cc70,cc75,cc80,cc89,cc90,cuda11.8,gvmode/g' 
+sed -i 's/-gpu=cc70,cc75,cc80,cc89,cc90,gvmode/-gpu=cc70,cc75,cc80,cc89,cc90,cuda11.8,gvmode/g' Makefile.in
 ./configure
 ```
 Then, to compile the NS (compressible Navier-Stokes) solver:
