@@ -5,3 +5,4 @@
 * [Marenostrum 5 - CPU](https://github.com/loganoz/horses3d-gpu/wiki/Marenostrum-5)
 * [Marenostrum 5 - GPU](https://github.com/loganoz/horses3d-gpu/wiki/Marenostrum-5-GPU)
 * [Nibbler - GPU](https://github.com/loganoz/horses3d-gpu/wiki/Nibbler-GPU)
+* [Compiler and CUDA versions](https://github.com/loganoz/horses3d-gpu/wiki/Compilers-GPU)
