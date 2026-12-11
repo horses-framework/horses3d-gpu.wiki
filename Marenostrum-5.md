@@ -9,7 +9,7 @@ module load gcc/12.3.0 zlib/1.3.1-gcc binutils/2.37 ucx/1.16.0-gcc openmpi/4.1.5
 export METIS_DIR=$METIS_ROOT
 ```
 
-The Makefile should change line 42 to:
+The Makefile should change line 43 to:
 ```make
 GNU_RELEASE_FLAGS= -cpp -ffree-line-length-0 -O3 -ftree-vectorize  -ftree-vectorizer-verbose=0 \
 		   -fbackslash -D_has_Quad -fallow-argument-mismatch
